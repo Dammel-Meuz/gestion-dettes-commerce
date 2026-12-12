@@ -1,6 +1,6 @@
 # Comptes — gestion des dettes
 
-Application en HTML, Tailwind et JavaScript pour gérer les clients, les dettes et les remboursements d'un petit commerce. Les données sont stockées dans Supabase et associées au compte connecté.
+Application gratuite en HTML, Tailwind et JavaScript pour gérer les clients, les dettes et les remboursements d'un petit commerce. Chaque commerce crée son espace avec son nom, son adresse e-mail et un mot de passe. Les données sont rattachées au compte connecté : un commerce ne voit pas les données des autres. Pour cette première version, un compte correspond à un commerce ; les comptes employés partagés ne sont pas encore prévus.
 
 ## Installation de Supabase
 
@@ -14,7 +14,7 @@ Application en HTML, Tailwind et JavaScript pour gérer les clients, les dettes 
    const SUPABASE_PUBLISHABLE_KEY = 'ta-cle-publishable';
    ```
 
-5. Ouvre `index.html` avec une connexion internet. Crée un compte dans l'application, puis connecte-toi.
+5. Ouvre le site publié. Choisis **Créer un compte gratuit**, indique le nom du commerce et confirme l'adresse e-mail si Supabase le demande.
 
 Ne mets jamais la clé `secret` ou `service_role` dans le navigateur. La clé publishable est prévue pour l'application web ; les règles RLS dans `schema.sql` limitent chaque compte à ses propres données. Vérifie aussi dans Supabase que la confirmation d'e-mail est configurée comme tu le souhaites.
 
@@ -29,8 +29,8 @@ La devise est actuellement le FCFA. Modifie la fonction `money` dans `script.js`
 
 ## Publier sur GitHub Pages
 
-Le workflow `.github/workflows/pages.yml` publiera automatiquement le site après chaque envoi sur la branche `main`. Dans GitHub, active Pages avec **Settings > Pages > Build and deployment > Source: GitHub Actions**. Avec un compte GitHub Free, le dépôt source doit être public pour utiliser Pages. Après publication, ajoute l'adresse du site dans Supabase Auth > URL Configuration > Redirect URLs pour que les liens de confirmation de compte reviennent vers l'application.
+Le workflow `.github/workflows/pages.yml` publie automatiquement le site après chaque envoi sur `main`. Active Pages dans **Settings > Pages > Build and deployment > Source: GitHub Actions**. Avec GitHub Free, le dépôt source doit être public. Ajoute ensuite l'adresse GitHub Pages du site dans Supabase **Auth > URL Configuration > Site URL** et **Redirect URLs** afin que les confirmations d'adresse e-mail reviennent vers l'application. Supabase utilise cette configuration pour rediriger les utilisateurs après confirmation. [Documentation Supabase sur les URL de redirection](https://supabase.com/docs/guides/auth/redirect-urls).
 
 ## À savoir
 
-Supabase propose un plan gratuit, avec des limites et une mise en pause possible des projets inactifs. Consulte les [tarifs actuels](https://supabase.com/pricing) avant un usage important. L'application a besoin d'une connexion internet pour se connecter et lire ou enregistrer les données.
+L'hébergement GitHub Pages et Supabase ont des offres gratuites avec des limites ; un projet Supabase gratuit peut être mis en pause s'il est inactif. Consulte les [tarifs actuels de Supabase](https://supabase.com/pricing) avant un usage important. L'application a besoin d'une connexion internet pour se connecter et lire ou enregistrer les données. Cette version n'inclut pas de facturation : les commerces utilisent le même service gratuitement.

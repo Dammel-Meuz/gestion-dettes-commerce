@@ -31,6 +31,7 @@
         return;
       }
       activeUser = user;
+      document.querySelector('#shop-name').textContent = user.user_metadata?.shop_name || 'Mon commerce';
       document.querySelector('#auth-screen').classList.add('hidden');
       document.querySelector('#app-shell').classList.remove('hidden');
       if (loadedUserId === user.id) return;
@@ -133,10 +134,12 @@
     let authMode = 'login';
     document.querySelector('#auth-toggle').addEventListener('click', () => {
       authMode = authMode === 'login' ? 'signup' : 'login';
-      document.querySelector('#auth-title').textContent = authMode === 'login' ? 'Connexion' : 'Créer un compte';
-      document.querySelector('#auth-description').textContent = authMode === 'login' ? 'Connecte-toi pour accéder aux données de ton commerce.' : 'Ton compte gardera tes données privées.';
-      document.querySelector('#auth-submit').textContent = authMode === 'login' ? 'Se connecter' : 'Créer mon compte';
-      document.querySelector('#auth-toggle').textContent = authMode === 'login' ? 'Créer un compte' : 'J’ai déjà un compte';
+      document.querySelector('#auth-title').textContent = authMode === 'login' ? 'Connexion à Comptes' : 'Créer un espace gratuit';
+      document.querySelector('#auth-description').textContent = authMode === 'login' ? 'Gère les crédits et remboursements de ton commerce.' : 'Crée ton espace de gestion, sans paiement.';
+      document.querySelector('#auth-submit').textContent = authMode === 'login' ? 'Se connecter' : 'Créer mon espace';
+      document.querySelector('#auth-toggle').textContent = authMode === 'login' ? 'Créer un compte gratuit' : 'J’ai déjà un compte';
+      document.querySelector('#business-field').classList.toggle('hidden', authMode !== 'signup');
+      document.querySelector('#business-name').required = authMode === 'signup';
       document.querySelector('#auth-error').classList.add('hidden');
     });
     document.querySelector('#auth-form').addEventListener('submit', async (event) => {
@@ -146,9 +149,9 @@
       const password = document.querySelector('#auth-password').value;
       const result = authMode === 'login'
         ? await supabaseClient.auth.signInWithPassword({ email, password })
-        : await supabaseClient.auth.signUp({ email, password });
+        : await supabaseClient.auth.signUp({ email, password, options: { data: { shop_name: document.querySelector('#business-name').value.trim() } } });
       if (result.error) return showAuthError(result.error.message);
-      if (authMode === 'signup' && !result.data.session) showAuthError('Compte créé. Confirme ton adresse e-mail, puis connecte-toi.');
+      if (authMode === 'signup' && !result.data.session) showAuthError('Ton espace est créé. Confirme ton adresse e-mail, puis connecte-toi.');
     });
     document.querySelector('#sign-out').addEventListener('click', async () => {
       const result = await supabaseClient.auth.signOut();
